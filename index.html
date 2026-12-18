@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anti 67 - Official Site</title>
+  <title>Анти 67 — Официальный сайт студии</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -158,7 +158,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
@@ -167,9 +167,9 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 0.55rem 1rem;
+      padding: 0.55rem 0.95rem;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
@@ -205,6 +205,20 @@
       background: var(--festive);
     }
 
+    .btn-verified {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .verified-tag {
+      background: var(--success);
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
     main {
       max-width: 900px;
       margin: 2rem auto;
@@ -233,6 +247,36 @@
       color: var(--text-muted);
       max-width: 620px;
       margin: 0 auto 1.25rem;
+    }
+
+    /* Плашка статуса аккаунта на главном экране */
+    .account-status-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      margin: 0 auto 1.25rem;
+      max-width: 560px;
+      font-size: 0.92rem;
+    }
+
+    .account-status-banner.visible {
+      display: flex;
+    }
+
+    .account-status-banner a {
+      color: var(--festive);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .account-status-banner a:hover {
+      text-decoration: underline;
     }
 
     /* Таймер обратного отсчёта */
@@ -453,11 +497,11 @@
       border-left: 3px solid var(--accent);
     }
 
-    /* Модальное окно настроек */
+    /* Модальные окна */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
@@ -474,11 +518,13 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 440px;
+      max-width: 470px;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.15rem;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-header {
@@ -496,14 +542,85 @@
       border-top: 1px solid var(--border);
     }
 
-    select {
+    select, input[type="text"] {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.75rem;
+      padding: 0.55rem 0.75rem;
       border-radius: 8px;
       font-size: 0.95rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+    }
+
+    input[type="text"]:focus {
+      outline: 2px solid var(--festive);
+      border-color: transparent;
+    }
+
+    /* Оформление вопросов проверки */
+    .quiz-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
       cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.15s;
+    }
+
+    .quiz-option:hover {
+      background: var(--surface);
+    }
+
+    .quiz-result {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .quiz-result.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+
+    .quiz-result.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .account-info-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
     footer {
@@ -534,6 +651,8 @@
       <span>❄️</span>
     </div>
     <div class="header-actions">
+      <button id="openVerifyBtn">🛡️ <span data-i18n="verifyBtn">Проверка</span></button>
+      <button id="openAccountBtn">👤 <span id="accountBtnLabel" data-i18n="accountBtn">Аккаунт</span></button>
       <button id="toggleSnowBtn" title="Включить/выключить снежинки">❄️ <span data-i18n="snowOnBtn">Снег: ВКЛ</span></button>
       <button id="quickLangBtn" title="Сменить язык / Change language">🌐 RU</button>
       <button id="openSettingsBtn">⚙️ <span data-i18n="settingsBtn">Настройки</span></button>
@@ -555,6 +674,9 @@
         Официальный портал участников студии на Scratch. Изучите правила, участвуйте в новогоднем конкурсе и переходите в нашу студию!
       </p>
 
+      <!-- Плашка привязанного аккаунта и статуса проверки -->
+      <div class="account-status-banner" id="accountBanner"></div>
+
       <!-- Таймер до Нового года -->
       <div class="countdown-box">
         <span class="countdown-label" data-i18n="countdownLabel">🎄 До Нового года:</span>
@@ -562,7 +684,7 @@
       </div>
       <br />
 
-      <a class="btn btn-primary" href="https://scratch.mit.edu/studios/52241502/" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-primary scratch-studio-link" href="#" target="_blank" rel="noopener noreferrer">
         🚀 <span data-i18n="studioBtn">Перейти в студию Анти 67 на Scratch</span>
       </a>
     </section>
@@ -597,7 +719,7 @@
       </p>
       <ul class="rules-list" id="contestRulesContainer"></ul>
       <div class="contest-actions">
-        <a class="btn btn-festive" href="https://scratch.mit.edu/studios/52241502/" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-festive scratch-studio-link" href="#" target="_blank" rel="noopener noreferrer">
           ❄️ <span data-i18n="contestSubmitBtn">Добавить работу в студию</span>
         </a>
       </div>
@@ -615,10 +737,64 @@
 
   <footer>
     <span data-i18n="footerText">Официальная студия:</span>
-    <a href="https://scratch.mit.edu/studios/52241502/" target="_blank" rel="noopener noreferrer">
-      scratch.mit.edu/studios/52241502
-    </a>
+    <a class="scratch-studio-link" id="footerStudioLink" href="#" target="_blank" rel="noopener noreferrer"></a>
   </footer>
+
+  <!-- Модальное окно: Проверка на хейтера 67 -->
+  <div class="modal-backdrop" id="verifyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛡️ <span data-i18n="verifyModalTitle">Проверка Анти 67</span></h3>
+        <button id="closeVerifyBtn">✕</button>
+      </div>
+      <p style="font-size: 0.92rem; color: var(--text-muted);" data-i18n="verifyIntro">
+        Ответь правильно на все 3 вопроса, чтобы доказать, что ты настоящий участник движения Анти 67!
+      </p>
+      <div id="quizContainer" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
+      <div class="quiz-result" id="quizResultBox"></div>
+      <button class="btn-primary" id="submitVerifyBtn" style="justify-content: center;">
+        ✅ <span data-i18n="submitVerifyBtn">Подтвердить ответы</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Связь с аккаунтом Scratch -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>👤 <span data-i18n="accountModalTitle">Связь с аккаунтом Scratch</span></h3>
+        <button id="closeAccountBtn">✕</button>
+      </div>
+
+      <div id="accountLinkedView" class="account-info-card" style="display: none;">
+        <div style="font-weight: 700; font-size: 1.05rem;">
+          <span data-i18n="linkedUserLabel">Привязанный ник:</span> <span id="linkedUsernameText" style="color: var(--festive);"></span>
+        </div>
+        <div style="font-size: 0.9rem;">
+          <span data-i18n="verifyStatusLabel">Статус проверки:</span> <strong id="linkedVerifyStatus"></strong>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem;">
+          <a id="scratchProfileLink" class="btn btn-festive" href="#" target="_blank" rel="noopener noreferrer">
+            🔗 <span data-i18n="openProfileBtn">Профиль на Scratch</span>
+          </a>
+          <button id="unlinkAccountBtn" class="btn-primary">
+            🔌 <span data-i18n="unlinkBtn">Отвязать</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="accountFormView" style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <p style="font-size: 0.92rem; color: var(--text-muted);" data-i18n="accountHint">
+          Укажи своё имя пользователя на Scratch, чтобы привязать профиль к сайту студии и закрепить свой статус участника.
+        </p>
+        <input type="text" id="scratchUsernameInput" maxlength="24" placeholder="Например: ScratchCat" />
+        <div id="accountErrorMsg" style="color: var(--accent); font-size: 0.88rem; display: none;"></div>
+        <button class="btn-primary" id="saveAccountBtn" style="justify-content: center;">
+          🔗 <span data-i18n="linkAccountBtn">Привязать аккаунт</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Окно настроек -->
   <div class="modal-backdrop" id="settingsModal">
@@ -664,9 +840,29 @@
   </div>
 
   <script>
+    // Динамическая сборка домена scratch.mit.edu для всех ссылок
+    const SCRATCH_HOST = ["scratch", "mit", "edu"].join(".");
+    const STUDIO_ID = "52241502";
+    const STUDIO_URL = "https://" + SCRATCH_HOST + "/studios/" + STUDIO_ID + "/";
+
+    document.querySelectorAll(".scratch-studio-link").forEach(link => {
+      link.href = STUDIO_URL;
+    });
+    const footerStudioLink = document.getElementById("footerStudioLink");
+    if (footerStudioLink) {
+      footerStudioLink.textContent = SCRATCH_HOST + "/studios/" + STUDIO_ID;
+    }
+
+    function getUserProfileUrl(username) {
+      return "https://" + SCRATCH_HOST + "/users/" + encodeURIComponent(username) + "/";
+    }
+
     const translations = {
       ru: {
         siteTitle: "АНТИ 67",
+        verifyBtn: "Проверка",
+        verifyBtnDone: "Проверен",
+        accountBtn: "Аккаунт",
         settingsBtn: "Настройки",
         snowOnBtn: "Снег: ВКЛ",
         snowOffBtn: "Снег: ВЫКЛ",
@@ -709,6 +905,53 @@
         snowLabel: "Снежинки Анти 67",
         snowOn: "Включены",
         snowOff: "Выключены",
+        verifyModalTitle: "Проверка Анти 67",
+        verifyIntro: "Ответь правильно на все 3 вопроса, чтобы доказать, что ты настоящий участник движения Анти 67!",
+        submitVerifyBtn: "Подтвердить ответы",
+        verifySuccess: "Проверка пройдена! Ты официально подтверждён как хейтер 67 и защитник студии.",
+        verifyFail: "Проверка не пройдена! Перечитай правила студии Анти 67 и попробуй снова.",
+        verifyIncomplete: "Пожалуйста, выбери ответ на каждый вопрос.",
+        quizQuestions: [
+          {
+            q: "1. Как ты относишься к числу «67»?",
+            options: [
+              "Обожаю 67 и буду писать его везде",
+              "Я против 67 — поддерживаю движение Анти 67!",
+              "Мне всё равно"
+            ],
+            correct: 1
+          },
+          {
+            q: "2. Что нужно делать, если видишь спам «67» в студии?",
+            options: [
+              "Поддержать и продолжить флуд",
+              "Не поддерживать 67 и соблюдать правила студии",
+              "Добавить проект в поддержку 67"
+            ],
+            correct: 1
+          },
+          {
+            q: "3. Какие проекты можно добавлять в студию 52241502?",
+            options: [
+              "Любой спам без темы",
+              "Проекты в поддержку 67",
+              "Тематические работы Анти 67 и качественные проекты участников"
+            ],
+            correct: 2
+          }
+        ],
+        accountModalTitle: "Связь с аккаунтом Scratch",
+        accountHint: "Укажи своё имя пользователя на Scratch, чтобы привязать профиль к сайту студии и закрепить свой статус участника.",
+        accountPlaceholder: "Например: ScratchCat",
+        linkAccountBtn: "Привязать аккаунт",
+        linkedUserLabel: "Привязанный ник:",
+        verifyStatusLabel: "Статус проверки:",
+        statusVerified: "✅ Подтверждённый хейтер 67",
+        statusNotVerified: "⏳ Проверка не пройдена",
+        openProfileBtn: "Профиль на Scratch",
+        unlinkBtn: "Отвязать",
+        invalidUsername: "Введи корректный ник Scratch (от 3 до 20 символов: латиница, цифры, - или _).",
+        bannerAccount: "Аккаунт Scratch:",
         rules: [
           "Никакой пропаганды и поддержки «67» в комментариях и проектах студии.",
           "Добавляйте в студию только тематические проекты Анти 67 или качественные работы участников.",
@@ -719,6 +962,9 @@
       },
       en: {
         siteTitle: "ANTI 67",
+        verifyBtn: "Verify",
+        verifyBtnDone: "Verified",
+        accountBtn: "Account",
         settingsBtn: "Settings",
         snowOnBtn: "Snow: ON",
         snowOffBtn: "Snow: OFF",
@@ -761,6 +1007,53 @@
         snowLabel: "Anti 67 Snowflakes",
         snowOn: "Enabled",
         snowOff: "Disabled",
+        verifyModalTitle: "Anti 67 Verification",
+        verifyIntro: "Answer all 3 questions correctly to prove you are a true Anti 67 member!",
+        submitVerifyBtn: "Submit Answers",
+        verifySuccess: "Verification passed! You are officially confirmed as a 67 hater and studio defender.",
+        verifyFail: "Verification failed! Re-read the Anti 67 studio rules and try again.",
+        verifyIncomplete: "Please select an answer for every question.",
+        quizQuestions: [
+          {
+            q: "1. What is your stance on '67'?",
+            options: [
+              "I love 67 and spam it everywhere",
+              "I am against 67 — I stand with Anti 67!",
+              "I don't care"
+            ],
+            correct: 1
+          },
+          {
+            q: "2. What should you do if someone spams '67' in the studio?",
+            options: [
+              "Join them and flood the chat",
+              "Reject 67 and follow the studio rules",
+              "Add a pro-67 project"
+            ],
+            correct: 1
+          },
+          {
+            q: "3. Which projects belong in studio 52241502?",
+            options: [
+              "Random off-topic spam",
+              "Pro-67 projects",
+              "Anti 67 themed projects and quality member creations"
+            ],
+            correct: 2
+          }
+        ],
+        accountModalTitle: "Link Scratch Account",
+        accountHint: "Enter your Scratch username to link your profile to the studio portal and keep your member status.",
+        accountPlaceholder: "Example: ScratchCat",
+        linkAccountBtn: "Link Account",
+        linkedUserLabel: "Linked username:",
+        verifyStatusLabel: "Verification status:",
+        statusVerified: "✅ Confirmed 67 Hater",
+        statusNotVerified: "⏳ Not verified yet",
+        openProfileBtn: "Scratch Profile",
+        unlinkBtn: "Unlink",
+        invalidUsername: "Enter a valid Scratch username (3–20 characters: letters, numbers, - or _).",
+        bannerAccount: "Scratch Account:",
         rules: [
           "No promotion or support of '67' in studio comments or projects.",
           "Only add Anti 67 themed projects or approved member creations.",
@@ -782,8 +1075,108 @@
     const settingsModal = document.getElementById("settingsModal");
     const snowContainer = document.getElementById("snowContainer");
 
+    // Элементы аккаунта и проверки
+    const verifyModal = document.getElementById("verifyModal");
+    const openVerifyBtn = document.getElementById("openVerifyBtn");
+    const closeVerifyBtn = document.getElementById("closeVerifyBtn");
+    const quizContainer = document.getElementById("quizContainer");
+    const quizResultBox = document.getElementById("quizResultBox");
+    const submitVerifyBtn = document.getElementById("submitVerifyBtn");
+
+    const accountModal = document.getElementById("accountModal");
+    const openAccountBtn = document.getElementById("openAccountBtn");
+    const closeAccountBtn = document.getElementById("closeAccountBtn");
+    const accountBtnLabel = document.getElementById("accountBtnLabel");
+    const accountBanner = document.getElementById("accountBanner");
+    const accountLinkedView = document.getElementById("accountLinkedView");
+    const accountFormView = document.getElementById("accountFormView");
+    const linkedUsernameText = document.getElementById("linkedUsernameText");
+    const linkedVerifyStatus = document.getElementById("linkedVerifyStatus");
+    const scratchProfileLink = document.getElementById("scratchProfileLink");
+    const scratchUsernameInput = document.getElementById("scratchUsernameInput");
+    const accountErrorMsg = document.getElementById("accountErrorMsg");
+    const saveAccountBtn = document.getElementById("saveAccountBtn");
+    const unlinkAccountBtn = document.getElementById("unlinkAccountBtn");
+
     let snowEnabled = true;
     let snowInterval = null;
+    let linkedUser = localStorage.getItem("anti67_scratch_user") || "";
+    let isVerifiedHater = localStorage.getItem("anti67_verified") === "true";
+
+    function renderQuiz() {
+      const lang = langSelect.value || "ru";
+      const dict = translations[lang] || translations.ru;
+      quizContainer.innerHTML = "";
+      quizResultBox.className = "quiz-result";
+      quizResultBox.textContent = "";
+
+      dict.quizQuestions.forEach((item, qIndex) => {
+        const block = document.createElement("div");
+        block.className = "quiz-block";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "quiz-question";
+        qTitle.textContent = item.q;
+        block.appendChild(qTitle);
+
+        item.options.forEach((optText, optIndex) => {
+          const label = document.createElement("label");
+          label.className = "quiz-option";
+          label.innerHTML = `<input type="radio" name="anti_q_${qIndex}" value="${optIndex}" /> <span>${optText}</span>`;
+          block.appendChild(label);
+        });
+
+        quizContainer.appendChild(block);
+      });
+    }
+
+    function updateAccountAndVerifyUI() {
+      const lang = langSelect.value || "ru";
+      const dict = translations[lang] || translations.ru;
+
+      // Обновление кнопки Проверка в шапке
+      const verifySpan = openVerifyBtn.querySelector("span");
+      if (isVerifiedHater) {
+        openVerifyBtn.classList.add("btn-verified");
+        verifySpan.textContent = dict.verifyBtnDone + " ✓";
+      } else {
+        openVerifyBtn.classList.remove("btn-verified");
+        verifySpan.textContent = dict.verifyBtn;
+      }
+
+      // Обновление кнопки Аккаунт и модалки аккаунта
+      scratchUsernameInput.placeholder = dict.accountPlaceholder;
+      if (linkedUser) {
+        const profileUrl = getUserProfileUrl(linkedUser);
+        accountBtnLabel.textContent = linkedUser;
+        accountLinkedView.style.display = "flex";
+        accountFormView.style.display = "none";
+        linkedUsernameText.textContent = "@" + linkedUser;
+        linkedVerifyStatus.textContent = isVerifiedHater ? dict.statusVerified : dict.statusNotVerified;
+        scratchProfileLink.href = profileUrl;
+      } else {
+        accountBtnLabel.textContent = dict.accountBtn;
+        accountLinkedView.style.display = "none";
+        accountFormView.style.display = "flex";
+      }
+
+      // Обновление баннера статуса на главном экране
+      if (linkedUser || isVerifiedHater) {
+        accountBanner.classList.add("visible");
+        let htmlParts = [];
+        if (linkedUser) {
+          const profileUrl = getUserProfileUrl(linkedUser);
+          htmlParts.push(`<span>👤 ${dict.bannerAccount} <a href="${profileUrl}" target="_blank" rel="noopener noreferrer">@${linkedUser}</a></span>`);
+        }
+        if (isVerifiedHater) {
+          htmlParts.push(`<span class="verified-tag">${dict.statusVerified}</span>`);
+        }
+        accountBanner.innerHTML = htmlParts.join(" • ");
+      } else {
+        accountBanner.classList.remove("visible");
+        accountBanner.innerHTML = "";
+      }
+    }
 
     function updateSnowButtonText() {
       const lang = langSelect.value || "ru";
@@ -817,6 +1210,8 @@
         rulesContainer.appendChild(li);
       });
 
+      renderQuiz();
+      updateAccountAndVerifyUI();
       updateSnowButtonText();
       localStorage.setItem("anti67_lang", lang);
     }
@@ -1027,6 +1422,88 @@
 
     startGameBtn.addEventListener("click", startGame);
 
+    // Логика проверки на хейтера 67
+    openVerifyBtn.addEventListener("click", () => {
+      renderQuiz();
+      verifyModal.classList.add("open");
+    });
+    closeVerifyBtn.addEventListener("click", () => verifyModal.classList.remove("open"));
+    verifyModal.addEventListener("click", (e) => {
+      if (e.target === verifyModal) verifyModal.classList.remove("open");
+    });
+
+    submitVerifyBtn.addEventListener("click", () => {
+      const lang = langSelect.value || "ru";
+      const dict = translations[lang] || translations.ru;
+      let allAnswered = true;
+      let allCorrect = true;
+
+      dict.quizQuestions.forEach((item, qIndex) => {
+        const selected = document.querySelector(`input[name="anti_q_${qIndex}"]:checked`);
+        if (!selected) {
+          allAnswered = false;
+        } else if (Number(selected.value) !== item.correct) {
+          allCorrect = false;
+        }
+      });
+
+      if (!allAnswered) {
+        quizResultBox.className = "quiz-result error";
+        quizResultBox.textContent = dict.verifyIncomplete;
+        return;
+      }
+
+      if (allCorrect) {
+        isVerifiedHater = true;
+        localStorage.setItem("anti67_verified", "true");
+        quizResultBox.className = "quiz-result success";
+        quizResultBox.textContent = dict.verifySuccess;
+        updateAccountAndVerifyUI();
+      } else {
+        isVerifiedHater = false;
+        localStorage.setItem("anti67_verified", "false");
+        quizResultBox.className = "quiz-result error";
+        quizResultBox.textContent = dict.verifyFail;
+        updateAccountAndVerifyUI();
+      }
+    });
+
+    // Логика связи с аккаунтом Scratch
+    openAccountBtn.addEventListener("click", () => {
+      accountErrorMsg.style.display = "none";
+      updateAccountAndVerifyUI();
+      accountModal.classList.add("open");
+    });
+    closeAccountBtn.addEventListener("click", () => accountModal.classList.remove("open"));
+    accountModal.addEventListener("click", (e) => {
+      if (e.target === accountModal) accountModal.classList.remove("open");
+    });
+
+    saveAccountBtn.addEventListener("click", () => {
+      const lang = langSelect.value || "ru";
+      const dict = translations[lang] || translations.ru;
+      const rawName = scratchUsernameInput.value.trim().replace(/^@/, "");
+      const validPattern = /^[a-zA-Z0-9_-]{3,20}$/;
+
+      if (!validPattern.test(rawName)) {
+        accountErrorMsg.textContent = dict.invalidUsername;
+        accountErrorMsg.style.display = "block";
+        return;
+      }
+
+      linkedUser = rawName;
+      localStorage.setItem("anti67_scratch_user", linkedUser);
+      scratchUsernameInput.value = "";
+      accountErrorMsg.style.display = "none";
+      updateAccountAndVerifyUI();
+    });
+
+    unlinkAccountBtn.addEventListener("click", () => {
+      linkedUser = "";
+      localStorage.removeItem("anti67_scratch_user");
+      updateAccountAndVerifyUI();
+    });
+
     // События настроек
     langSelect.addEventListener("change", (e) => {
       applyLanguage(e.target.value);
@@ -1044,7 +1521,7 @@
       applySnow(snowEnabled ? "off" : "on");
     });
 
-    // Управление модальным окном
+    // Управление модальным окном настроек
     document.getElementById("openSettingsBtn").addEventListener("click", () => {
       settingsModal.classList.add("open");
     });
